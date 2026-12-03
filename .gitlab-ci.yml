@@ -25,6 +25,13 @@ variables:
   WEARTAK_HOST_SDK_SOURCE: "$CI_PROJECT_DIR/.ci-host-sdk"
   WEARTAK_HOST_SERVICES_SDK_AAR: "$CI_PROJECT_DIR/.ci-host-sdk/weartak-plugin-host-services-sdk/build/outputs/aar/weartak-plugin-host-services-sdk-release.aar"
 
+cache:
+  key: "weartak-plugin-gradle-protected"
+  paths:
+    - .gradle/wrapper/
+    - .gradle/caches/
+  policy: pull-push
+
 .artifactory_credentials:
   extends: .artifactory_service_create_token_bash
   before_script:
