@@ -223,7 +223,7 @@ class ResponderUiTest {
         val controller = Robolectric.buildActivity(ResponderActivity::class.java).setup()
         try {
             val activity = controller.get()
-            assertEquals("TAK CAD", activity.getString(R.string.app_name))
+            assertEquals(if (BuildConfig.BUILD_TYPE == "dev") "TAK CAD Dev" else "TAK CAD", activity.getString(R.string.app_name))
             assertEquals(0, activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE)
             val root = activity.findViewById<android.view.ViewGroup>(android.R.id.content)
             val scroll = root.getChildAt(0) as ScrollView
@@ -261,7 +261,7 @@ class ResponderUiTest {
                 R.mipmap.ic_launcher,
                 service.packageManager.getApplicationInfo(binder.pluginInfo.packageName, 0).icon,
             )
-            assertEquals("TAK CAD", binder.pluginInfo.displayName)
+            assertEquals(if (BuildConfig.BUILD_TYPE == "dev") "TAK CAD Dev" else "TAK CAD", binder.pluginInfo.displayName)
             assertFalse(binder.capabilities.cotReadyEvents)
             assertTrue(binder.capabilities.hostedMainUi)
             assertFalse(binder.capabilities.externalMainActivity)

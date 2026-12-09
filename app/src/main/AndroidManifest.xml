@@ -11,17 +11,17 @@
         android:theme="@style/AppTheme" android:supportsRtl="true">
         <meta-data android:name="com.google.android.wearable.standalone" android:value="true" />
         <activity android:name=".ResponderActivity" android:exported="true"
-            android:taskAffinity="com.weartak.plugin.takcad">
+            android:taskAffinity="${applicationId}">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
         <activity android:name=".NoteActivity" android:exported="false"
-            android:taskAffinity="com.weartak.plugin.takcad.note" android:excludeFromRecents="true"
+            android:taskAffinity="${applicationId}.note" android:excludeFromRecents="true"
             android:windowSoftInputMode="stateVisible|adjustResize" />
         <service android:name=".CadService" android:exported="true"
-            android:permission="com.weartak.plugin.permission.BIND_PLUGIN">
+            android:permission="${pluginBindPermission}">
             <intent-filter>
                 <action android:name="com.weartak.plugin.action.PLUGIN_SERVICE" />
                 <category android:name="android.intent.category.DEFAULT" />
