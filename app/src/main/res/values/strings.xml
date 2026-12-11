@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">TAK CAD</string>
+    <string name="app_name">WearTAK Plugin TAK-CAD</string>
+    <string name="plugin_name">TAK-CAD</string>
     <string name="accept">Accept ask</string>
     <string name="decline">Decline locally</string>
     <string name="refresh_route">Refresh route</string>

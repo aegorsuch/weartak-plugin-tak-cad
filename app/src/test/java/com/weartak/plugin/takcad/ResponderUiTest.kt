@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package com.weartak.plugin.takcad
 
+import android.content.ComponentName
 import android.content.Intent
 import android.os.Bundle
 import android.graphics.Typeface
@@ -223,7 +224,11 @@ class ResponderUiTest {
         val controller = Robolectric.buildActivity(ResponderActivity::class.java).setup()
         try {
             val activity = controller.get()
-            assertEquals("TAK CAD", activity.getString(R.string.app_name))
+            val packageManager = activity.packageManager
+            assertEquals("TAK-CAD", activity.applicationInfo.loadLabel(packageManager).toString())
+            assertEquals("WearTAK Plugin TAK-CAD",
+                packageManager.getActivityInfo(ComponentName(activity, ResponderActivity::class.java), 0)
+                    .loadLabel(packageManager).toString())
             assertEquals(0, activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE)
             val root = activity.findViewById<android.view.ViewGroup>(android.R.id.content)
             val scroll = root.getChildAt(0) as ScrollView
@@ -261,7 +266,7 @@ class ResponderUiTest {
                 R.mipmap.ic_launcher,
                 service.packageManager.getApplicationInfo(binder.pluginInfo.packageName, 0).icon,
             )
-            assertEquals("TAK CAD", binder.pluginInfo.displayName)
+            assertEquals("TAK-CAD", binder.pluginInfo.displayName)
             assertFalse(binder.capabilities.cotReadyEvents)
             assertTrue(binder.capabilities.hostedMainUi)
             assertFalse(binder.capabilities.externalMainActivity)

@@ -44,7 +44,7 @@ class CadService : Service() {
 
     private val binder = object : IWearTakPlugin.Stub() {
         override fun getPluginInfo() = PluginInfoParcel(
-            BuildConfig.APPLICATION_ID, getString(R.string.app_name), BuildConfig.VERSION_NAME, BuildConfig.APPLICATION_ID,
+            BuildConfig.APPLICATION_ID, getString(R.string.plugin_name), BuildConfig.VERSION_NAME, BuildConfig.APPLICATION_ID,
             "Incidents",
         )
         override fun getApiVersion() = WearTakPluginContract.CONTRACT_API_VERSION
