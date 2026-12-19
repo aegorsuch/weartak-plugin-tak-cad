@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">TAK CAD Dev</string>
+    <string name="app_name">WearTAK Plugin TAK CAD Dev</string>
+    <string name="plugin_display_name">TAK CAD Dev</string>
 </resources>

@@ -223,7 +223,12 @@ class ResponderUiTest {
         val controller = Robolectric.buildActivity(ResponderActivity::class.java).setup()
         try {
             val activity = controller.get()
-            assertEquals(if (BuildConfig.BUILD_TYPE == "dev") "TAK CAD Dev" else "TAK CAD", activity.getString(R.string.app_name))
+            val expectedAppName =
+                if (BuildConfig.BUILD_TYPE == "dev") "WearTAK Plugin TAK CAD Dev" else "WearTAK Plugin TAK CAD"
+            assertEquals(
+                expectedAppName,
+                activity.applicationInfo.loadLabel(activity.packageManager).toString(),
+            )
             assertEquals(0, activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE)
             val root = activity.findViewById<android.view.ViewGroup>(android.R.id.content)
             val scroll = root.getChildAt(0) as ScrollView
