@@ -9,6 +9,7 @@ class BuildVersionTest {
         val iid = System.getenv("CI_PIPELINE_IID")?.toInt()
         val sha = System.getenv("CI_COMMIT_SHORT_SHA") ?: "local"
         assertEquals(if (iid == null) 590 else 5900000 + iid, BuildConfig.VERSION_CODE)
-        assertEquals(if (iid == null) "5.9.0" else "5.9.0-p$iid+$sha", BuildConfig.VERSION_NAME)
+        val version = if (iid == null) "5.9.0" else "5.9.0-p$iid+$sha"
+        assertEquals(version + if (BuildConfig.BUILD_TYPE == "dev") "-dev" else "", BuildConfig.VERSION_NAME)
     }
 }

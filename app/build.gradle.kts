@@ -17,6 +17,7 @@ android {
     compileSdk = 34
     defaultConfig {
         applicationId = "com.weartak.plugin.takcad"
+        manifestPlaceholders["pluginBindPermission"] = "com.weartak.plugin.permission.BIND_PLUGIN"
         minSdk = 30
         targetSdk = 34
         val baseVersionCode = 590
@@ -34,6 +35,17 @@ android {
         } else {
             versionCode = baseVersionCode
             versionName = baseVersionName
+        }
+    }
+    buildTypes {
+        create("dev") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".dev"
+            versionNameSuffix = "-dev"
+            isDebuggable = true
+            signingConfig = null
+            manifestPlaceholders["pluginBindPermission"] = "com.weartak.wearos.dev.permission.BIND_PLUGIN"
+            matchingFallbacks += listOf("release")
         }
     }
     compileOptions {

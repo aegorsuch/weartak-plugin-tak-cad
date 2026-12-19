@@ -224,9 +224,14 @@ class ResponderUiTest {
         val controller = Robolectric.buildActivity(ResponderActivity::class.java).setup()
         try {
             val activity = controller.get()
+            val expectedAppName =
+                if (BuildConfig.BUILD_TYPE == "dev") "WearTAK Plugin TAK CAD Dev" else "WearTAK Plugin TAK CAD"
             val packageManager = activity.packageManager
-            assertEquals("TAK-CAD", activity.applicationInfo.loadLabel(packageManager).toString())
-            assertEquals("WearTAK Plugin TAK-CAD",
+            assertEquals(
+                if (BuildConfig.BUILD_TYPE == "dev") "TAK CAD Dev" else "TAK CAD",
+                activity.applicationInfo.loadLabel(packageManager).toString(),
+            )
+            assertEquals(expectedAppName,
                 packageManager.getActivityInfo(ComponentName(activity, ResponderActivity::class.java), 0)
                     .loadLabel(packageManager).toString())
             assertEquals(0, activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE)
@@ -266,7 +271,7 @@ class ResponderUiTest {
                 R.mipmap.ic_launcher,
                 service.packageManager.getApplicationInfo(binder.pluginInfo.packageName, 0).icon,
             )
-            assertEquals("TAK-CAD", binder.pluginInfo.displayName)
+            assertEquals(if (BuildConfig.BUILD_TYPE == "dev") "TAK CAD Dev" else "TAK CAD", binder.pluginInfo.displayName)
             assertFalse(binder.capabilities.cotReadyEvents)
             assertTrue(binder.capabilities.hostedMainUi)
             assertFalse(binder.capabilities.externalMainActivity)

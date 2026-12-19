@@ -200,6 +200,14 @@ signing scripts or keys are used. Android's generated debug signing key is not
 sufficient for a host signed with a different certificate: service requires
 `com.weartak.plugin.permission.BIND_PLUGIN` at signature protection level.
 
+For isolated troubleshooting, `:app:assembleDev` builds an unsigned, debuggable
+`com.weartak.plugin.takcad.dev` package labeled **TAK CAD Dev**. Its service
+requires the Dev host's signature permission
+`com.weartak.wearos.dev.permission.BIND_PLUGIN`; it must be signed separately
+with the authorized Dev host certificate before installation. It does not declare
+that host-owned permission or use production signing. Dev and production retain
+separate app data. See NOTICE for bundled component and attribution information.
+
 Tests cover CoT encoding/parsing, input bounds, invalid coordinates/routes,
 version ordering, persistent state, local decline, acceptance/refresh, offline
 and stale GPS, dispatch failure, stop-during-routing, launcher/setup, and binder
