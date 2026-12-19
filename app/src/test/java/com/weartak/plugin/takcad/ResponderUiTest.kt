@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package com.weartak.plugin.takcad
 
+import android.content.ComponentName
 import android.content.Intent
 import android.os.Bundle
 import android.graphics.Typeface
@@ -225,10 +226,14 @@ class ResponderUiTest {
             val activity = controller.get()
             val expectedAppName =
                 if (BuildConfig.BUILD_TYPE == "dev") "WearTAK Plugin TAK CAD Dev" else "WearTAK Plugin TAK CAD"
+            val packageManager = activity.packageManager
             assertEquals(
-                expectedAppName,
-                activity.applicationInfo.loadLabel(activity.packageManager).toString(),
+                if (BuildConfig.BUILD_TYPE == "dev") "TAK CAD Dev" else "TAK CAD",
+                activity.applicationInfo.loadLabel(packageManager).toString(),
             )
+            assertEquals(expectedAppName,
+                packageManager.getActivityInfo(ComponentName(activity, ResponderActivity::class.java), 0)
+                    .loadLabel(packageManager).toString())
             assertEquals(0, activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE)
             val root = activity.findViewById<android.view.ViewGroup>(android.R.id.content)
             val scroll = root.getChildAt(0) as ScrollView
